@@ -20,25 +20,9 @@ import szkanderaAvatar from "../assets/testimonials/avatars/szkandera-kamil.jpg"
 import angelaAvatar from "../assets/testimonials/avatars/angela-wing.jpg";
 import alexanderAvatar from "../assets/testimonials/avatars/alexander-vasiliev.jpg";
 import dennisAvatar from "../assets/testimonials/avatars/dennis-seliverstoff.jpg";
+import nickNewAvatar from "../assets/testimonials/avatars/nick.jpg";
 
-interface SocialLink {
-  type: "instagram" | "youtube" | "website";
-  url: string;
-  label: string;
-}
-
-interface Testimonial {
-  id: string;
-  author: string;
-  role?: string;
-  lang: "BG" | "EN" | "RU" | "AR";
-  dir?: "ltr" | "rtl";
-  quote: string;
-  avatar?: ImageMetadata;
-  links?: SocialLink[];
-}
-
-const testimonials: Testimonial[] = [
+const testimonials = [
   {
     id: "jordan-yordanov-dancho",
     author: "Йордан Йорданов-Данчо",
@@ -265,6 +249,17 @@ Once again I’d like to express my gratitude to Sergei and particularly Alexei 
     quote:
       "This one-day off-road training I took a week ago, completely changed how I ride. Fixing my body positioning alone doubled my speed and confidence. The coach is highly skilled and explains things clearly, with drills that really build muscle memory.",
   },
+  {
+    id: "nick",
+    author: "Nick",
+    lang: "EN",
+    avatar: nickNewAvatar,
+    quote: `I am a totally new rider to this wonderful world of 2 wheels, only having recently passed my riding test and bought my first motorcycle.
+
+I asked Alexey to give me some lessons for riding the bike off road. I was amazed at my progress from the lessons I had with him, which I feel was due to the careful and patient way he explained the theory, gave me practice drills and improved my technique by observing my riding and correcting the mistakes I was making. He is both a capable rider and instructor.
+
+I feel much more confident now to take my bike off road for adventure!`,
+  },
 ];
 ---
 
@@ -465,3 +460,6 @@ Once again I’d like to express my gratitude to Sergei and particularly Alexei 
     line-height: 1.75;
   }
 </style>
+```[cite: 2]
+
+Если ошибка останется после пересохранения в чистом UTF-8 без BOM, проверь, нет ли в начале файла невидимых управляющих символов (например, через PowerShell: `(Get-Content src/pages/testimonials.astro -Raw)[0]`).
